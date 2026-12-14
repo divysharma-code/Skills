@@ -1,0 +1,17 @@
+{
+  "options": ["A1 Staff pick", "A2 System picks", "A3 ID + DOB", "A4 Member search"],
+  "criteria": [
+    {"key": "cf", "name": "Client friendly", "weight": 25, "scores": [3, 5, 3, 3]},
+    {"key": "eb", "name": "Easy to build", "weight": 25, "scores": [3, 5, 4, 3]},
+    {"key": "rp", "name": "Right person linked", "weight": 20, "scores": [3, 2, 4, 4]},
+    {"key": "cc", "name": "Covers real cases", "weight": 15, "scores": [5, 2, 5, 4]},
+    {"key": "cp", "name": "Compliance and PHI", "weight": 15, "scores": [2, 4, 3, 2]}
+  ],
+  "scenarios": [
+    {"label": "Build speed first: easy to build weighs 40", "weights": {"cf": 15, "eb": 40, "rp": 15}},
+    {"label": "Client first: client friendly weighs 40", "weights": {"cf": 40, "eb": 15, "rp": 15}},
+    {"label": "A4 scored 5 on client friendly", "scores": {"cf": {"3": 5}}},
+    {"label": "A4 scored 5 on client friendly and Compliance clears names", "scores": {"cf": {"3": 5}, "cp": {"3": 4}}},
+    {"label": "A2 dependent code unreliable", "scores": {"rp": {"1": 1}}}
+  ]
+}
